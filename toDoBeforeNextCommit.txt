@@ -1,6 +1,6 @@
-I need to add auto screen to check player speed. I'll do it with .py script. With pillow(make image from bytes) and ms (screenshot maker). Comend we will need:
-    -pip install pillow mss
-    -.save()
-    - with mss.mss() as sct:   create somthing like cointeiner to make screenshots
-    - shot = sct.grab(screenParm)   screenParm:  {"top": int, "left": int, "width": int, "height": int}    and  sct.monitors[1] - full screen size
-    - img = Image.frombytes("RGB",shot.size,shot.bgra,"raw","BGRX")  this is making image from bytes. 
+Ok now we need to analitic screen but first lets make great screenshot params.
+When we have it lets make fn to read speed. With: easyocr library. You have to install it with "pip install ....."
+- reader = easyocr.Reader(["en" (langage)], gpu=True or False) - settings and inicialisation
+...
+I'm stoping writing down comands you need to know there. Look to my code and try figur out how it works on your own (: the reason is I'm trying to use easy comands and I think theyr are logical.
+I will add coments to hard thngs in code
