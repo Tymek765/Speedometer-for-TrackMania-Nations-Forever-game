@@ -1,0 +1,6 @@
+I need to add auto screen to check player speed. I'll do it with .py script. With pillow(make image from bytes) and ms (screenshot maker). Comend we will need:
+    -pip install pillow mss
+    -.save()
+    - with mss.mss() as sct:   create somthing like cointeiner to make screenshots
+    - shot = sct.grab(screenParm)   screenParm:  {"top": int, "left": int, "width": int, "height": int}    and  sct.monitors[1] - full screen size
+    - img = Image.frombytes("RGB",shot.size,shot.bgra,"raw","BGRX")  this is making image from bytes. 
