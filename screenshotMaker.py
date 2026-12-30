@@ -2,7 +2,7 @@ from PIL import Image
 import time
 import mss
 
-with mss.mss() as sct:
+with mss.MSS() as sct:
     screenshotParam = {
         "top": 200,
         "left": 200,
@@ -15,6 +15,6 @@ with mss.mss() as sct:
     def makeScreenShot(nrOfScreenshot):
         shot = sct.grab(screenshotParam)
         img = Image.frombytes("RGB",shot.size,shot.bgra,"raw","BGRX")
-        img.save("frame_{nrOfScreenshoot}.png")
+        img.save(f"frame_{nrOfScreenshot}.png")
 
     makeScreenShot(1)
