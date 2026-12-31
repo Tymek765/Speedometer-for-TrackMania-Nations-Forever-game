@@ -53,9 +53,10 @@ with mss.MSS() as sct:
     def screenEveryOneSecond():
         i = 0
         while True:
+            start = time.perf_counter()
             makeScreenShot(i)
             i+= 1
-            time.sleep(timeOfWaitingInSeconds)
+            time.sleep(max(0,timeOfWaitingInSeconds-(time.perf_counter() - start)))
 
     def checkSpeed(img,frame):
         global lastSpeed   #code will use lastSpeed variable in this fn (not create new variable just for fn)
@@ -82,6 +83,7 @@ with mss.MSS() as sct:
 
     def testComputer(test_img_count):
         global timeOfWaitingInSeconds
+        global lastSpeed
         imgs = []
         for i in range(test_img_count): #load all images. To check only model speed.
             with Image.open(f"screensToConfig/{PREFIX_FOR_SAVE_IMG}{i}.png") as img:
@@ -110,6 +112,7 @@ with mss.MSS() as sct:
         FILE_WITH_TEST_PATH.write_text(str(timeOfWaitingInSeconds),encoding="utf-8")
         real_fps = 1/timeOfWaitingInSeconds
         print(f"Set fps to {real_fps } analitic frames per second. Great if you have bettwen 4 and 1")
+        lastSpeed = -1
         return True
 
-start()
+    start()
