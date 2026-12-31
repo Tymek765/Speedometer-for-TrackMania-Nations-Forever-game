@@ -36,7 +36,8 @@ with mss.MSS() as sct:
         result = reader.readtext(np.array(img),allowlist="0123456789",detail=0) #np.arrey converts image to array numpy for model 
         if result and result[0].isdigit():
             print(f"Frame: {frame} speed { int(result[0])}") #WORNING: This model don't works perfect! You need to check is that speed in range
-            speed = result[0]
+            lastSpeed = int(result[0])
+            speed = int(result[0])
             if speed > MAX_SPEED:
                 print(f"To high (>{MAX_SPEED}). speed: {speed}")
                 return False
@@ -49,4 +50,9 @@ with mss.MSS() as sct:
         else:
             print("No number")
             return False
+
+    def testComputer():
+        for i in range(31):
+            pass
+            #to be continiu
     screenEveryOneSecond()
