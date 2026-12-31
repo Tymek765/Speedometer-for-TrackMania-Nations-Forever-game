@@ -1,6 +1,1 @@
-Ok now we need to analitic screen but first lets make great screenshot params.
-When we have it lets make fn to read speed. With: easyocr library. You have to install it with "pip install ....."
-- reader = easyocr.Reader(["en" (langage)], gpu=True or False) - settings and inicialisation
-...
-I'm stoping writing down comands you need to know there. Look to my code and try figur out how it works on your own (: the reason is I'm trying to use easy comands and I think theyr are logical.
-I will add coments to hard thngs in code
+The problem is that this model not works perfect so I need to add limits and verify his anserws
