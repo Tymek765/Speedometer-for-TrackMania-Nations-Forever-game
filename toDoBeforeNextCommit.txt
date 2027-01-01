@@ -1,1 +1,1 @@
-Calculate angel for servo 180 from speed
+Make file with js and html. To show speed for now only in monitor.

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<head>
+    <title>Speed</title>
+    <style>
+
+        *{
+            background-color: aqua;
+        }
+
+        #speedometer {
+            width: 70%;
+            height: auto;
+        }
+
+        #needle {
+            transform-origin: 200px 200px;
+            transition: transform 0.15s linear;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <svg id="speedometer" viewBox="0 0 400 230">
+
+        <path d="M 20 200 A 180 180 0 0 1 380 200 Z"
+            fill="#171923"/>
+
+        <g id="ticks"></g>
+        <g id="numbers"></g>
+
+        <line id="needle"
+            x1="200" y1="200"
+            x2="65" y2="200"
+            stroke="red"
+            stroke-width="4"/>
+
+        <circle cx="200" cy="200" r="8" fill="red"/>
+
+        <text id="speedText" x="200" y="150"
+            fill="white" font-size="30"
+            text-anchor="middle">0</text>
+
+    </svg>
+    <script src="/eel.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

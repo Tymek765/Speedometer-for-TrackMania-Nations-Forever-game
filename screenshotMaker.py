@@ -5,6 +5,7 @@ import easyocr
 import numpy as np
 import math
 from pathlib import Path
+import eel #for combine js with py
 
 MAX_SPEED = 400
 MAX_SPEED_TO_SHOW = 400
@@ -20,6 +21,9 @@ timeOfWaitingInSeconds = -1
 
 reader = easyocr.Reader(["en"], gpu=True)
 lastSpeed = -1
+
+eel.init("web")
+eel.start("index.html",block=False)
 
 with mss.MSS() as sct:
     screenshotParam = { #FOR DEVELOPER(me xd)! SET IT FOR -1 AND ADD CHECK. (FOR CHECK IF USER SET HIS PARAMS)
@@ -52,11 +56,14 @@ with mss.MSS() as sct:
         #img.save(f"frame_{nrOfScreenshot}.png")  #un comment this line only for debug
         return checkSpeed(img,nrOfScreenshot)
 
+    @eel.expose 
     def screenEveryOneSecond():
         i = 0
         while True:
             start = time.perf_counter()
-            angle = calculateAngle(makeScreenShot(i)) #if False it will return False too
+            speed = makeScreenShot(i)
+            angle = calculateAngle(speed) #if False it will return False too
+            eel.setAngle(angle,speed)
             print(f"Angle: {angle}")
             i+= 1
             time.sleep(max(0,timeOfWaitingInSeconds-(time.perf_counter() - start)))
