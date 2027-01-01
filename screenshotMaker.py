@@ -6,13 +6,15 @@ import numpy as np
 import math
 from pathlib import Path
 
-MAX_SPEED = 1000
+MAX_SPEED = 400
+MAX_SPEED_TO_SHOW = 400
 MAX_SPEED_CHANGE_PER_SECOND = 100
 PREFIX_FOR_SAVE_IMG = "frame_"
 MAX_SPEED_ANALITIC_TIME_PER_SECOND = 4 #You could make it biger but in my opinion it is enough
 SLOW_ALLOW = False
 FILE_WITH_TEST_PATH = Path("config_file.txt")
 TEST_IMG_COUNT = 31
+ANGEL_COEFFICIENT = 180/MAX_SPEED_TO_SHOW
 
 timeOfWaitingInSeconds = -1
 
@@ -47,14 +49,15 @@ with mss.MSS() as sct:
         shot = sct.grab(screenshotParam)
         img = Image.frombytes("RGB",shot.size,shot.bgra,"raw","BGRX")
         print(img)
-        img.save(f"frame_{nrOfScreenshot}.png")
-        checkSpeed(img,nrOfScreenshot)
+        #img.save(f"frame_{nrOfScreenshot}.png")  #un comment this line only for debug
+        return checkSpeed(img,nrOfScreenshot)
 
     def screenEveryOneSecond():
         i = 0
         while True:
             start = time.perf_counter()
-            makeScreenShot(i)
+            angle = calculateAngle(makeScreenShot(i)) #if False it will return False too
+            print(f"Angle: {angle}")
             i+= 1
             time.sleep(max(0,timeOfWaitingInSeconds-(time.perf_counter() - start)))
 
@@ -114,5 +117,10 @@ with mss.MSS() as sct:
         print(f"Set fps to {real_fps } analitic frames per second. Great if you have bettwen 4 and 1")
         lastSpeed = -1
         return True
+
+    def calculateAngle(speed):
+        if speed == False:
+            return
+        return speed * ANGEL_COEFFICIENT
 
     start()
